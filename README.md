@@ -39,7 +39,7 @@
 ## Overview
 
 <div align="center">
-  <img src="assets/overview.jpg" alt="Trace-WAM Overview" width="100%">
+  <img src="assets/overview.png" alt="Trace-WAM Overview" width="100%">
 </div>
 
 **Trace-WAM** augments World Action Models with future 3D motion prediction as a training-time auxiliary objective in a three-branch Mixture-of-Transformer (Tri-MoT) architecture, strengthening action representations for robot manipulation while retaining fast current-observation inference with zero test-time overhead.
