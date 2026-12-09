@@ -1,0 +1,46 @@
+# @package _global_
+
+defaults:
+  - override /data: libero_2cam
+  - override /model: tracewam
+  - _self_
+
+# Paper setup: 16 GPUs x batch_size 8 = global batch 128, 26,000 steps
+# (2,000 steps Video+Motion warmup, followed by joint 3-branch training).
+batch_size: 8
+num_workers: 8
+learning_rate: 1.0e-4
+num_epochs: 10
+max_steps: 26000
+log_every: 10
+save_every: 2000
+eval_every: 200
+gradient_accumulation_steps: 1
+weight_decay: 1.0e-2
+resume: null
+
+model:
+  action_warmup_steps: 2000
+  mot_checkpoint_mixed_attn: false
+  motion_dit_config:
+    # Moving-only P95 of anchor-relative normalized U/V and metric depth deltas.
+    motion_delta_scale: [0.50603318, 0.47024062, 0.13136476]
+  loss:
+    lambda_video: 1.0
+    lambda_motion: 1.0
+    lambda_motion_static: 1.0
+    motion_moving_weight: 0.65
+    lambda_action: 1.0
+
+train_modules:
+  video: true
+  motion: true
+  action: true
+  proprio: true
+
+EVALUATION:
+  visualize_future_video: false
+
+wandb:
+  name: libero_tracewam
+  group: libero_tracewam

@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+
+# Local data, weights, caches, and outputs
+data/
+checkpoints/
+runs/
+evaluate_results/
+outputs/
+multirun/
+third_party/
+wandb/
+.cache/
+.runtime/
+.libero/
+
+# Environment / OS
+.env
+.DS_Store
+*.swp
+*.log

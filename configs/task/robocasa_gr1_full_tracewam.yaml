@@ -1,0 +1,67 @@
+# @package _global_
+
+defaults:
+  - override /data: robocasa_gr1_1cam
+  - override /model: tracewam
+  - _self_
+
+gr1:
+  data_root: ./data/robocasa_gr1
+  prepared_root: ${gr1.data_root}
+  text_cache: ./data/text_embeds_cache/robocasa_gr1
+  regime: full
+  model_image_height: 256
+  model_image_width: 320
+  model_image_transform: stretch
+
+# Paper setup: 32 GPUs x batch_size 16 x grad_accum 2 = global batch 1,024,
+# 50,000 steps (2,000 steps Video+Motion warmup + joint 3-branch training).
+batch_size: 16
+num_workers: 4
+learning_rate: 1.0e-4
+num_epochs: 10
+max_steps: 50000
+log_every: 10
+save_every: 2000
+eval_every: 0
+gradient_accumulation_steps: 2
+weight_decay: 1.0e-2
+resume: null
+
+model:
+  action_warmup_steps: 2000
+  mot_checkpoint_mixed_attn: false
+  video_scheduler:
+    train_shift: 5.0
+    infer_shift: 5.0
+  motion_scheduler:
+    train_shift: 1.0
+    infer_shift: 1.0
+  action_scheduler:
+    train_shift: 1.0
+    infer_shift: 1.0
+  motion_dit_config:
+    # Moving-only P95 from the RoboCasa-GR1 full training split.
+    motion_delta_scale:
+      - 0.5503220558166504
+      - 0.7130997180938721
+      - 0.11621001362800598
+  loss:
+    lambda_video: 1.0
+    lambda_motion: 1.0
+    lambda_motion_static: 1.0
+    motion_moving_weight: 0.65
+    lambda_action: 1.0
+
+train_modules:
+  video: true
+  motion: true
+  action: true
+  proprio: true
+
+EVALUATION:
+  visualize_future_video: false
+
+wandb:
+  name: robocasa_gr1_full_tracewam
+  group: robocasa_gr1_tracewam
